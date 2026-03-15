@@ -1,0 +1,35 @@
+{
+  "name": "rsna-dicom-anonymizer",
+  "version": "0.1.0",
+  "description": "RSNA DICOM Anonymizer - TypeScript library for de-identifying DICOM medical imaging files",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "anonymize": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node && tsc --emitDeclarationOnly --outDir dist",
+    "test": "bun test",
+    "convert-config": "bun run scripts/convert-xml-to-json.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dcmjs": "^0.36.0",
+    "js-md5": "^0.8.3",
+    "js-sha256": "^0.11.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fast-xml-parser": "^4.5.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}
